@@ -1,0 +1,117 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Mono:wght@300;400;500&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #0a0a14;
+  color: #fff;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.25); }
+
+/* Glass utility classes */
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-strong {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(32px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.glass-subtle {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+/* Gradient backgrounds per condition */
+.bg-sunny {
+  background: linear-gradient(135deg, #0d1b2a 0%, #1a3a5c 40%, #0e3355 100%);
+}
+.bg-cloudy {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+}
+.bg-rainy {
+  background: linear-gradient(135deg, #0d1117 0%, #161b22 50%, #0c1f35 100%);
+}
+.bg-night {
+  background: linear-gradient(135deg, #090912 0%, #0f0f23 50%, #06091a 100%);
+}
+.bg-clear {
+  background: linear-gradient(135deg, #0a1628 0%, #0d2240 50%, #0a3d62 100%);
+}
+.bg-stormy {
+  background: linear-gradient(135deg, #0d0d14 0%, #1a1a28 50%, #0f1520 100%);
+}
+
+/* Fade up stagger animation */
+.stagger-1 { animation: fadeUp 0.6s ease both; animation-delay: 0.05s; }
+.stagger-2 { animation: fadeUp 0.6s ease both; animation-delay: 0.15s; }
+.stagger-3 { animation: fadeUp 0.6s ease both; animation-delay: 0.25s; }
+.stagger-4 { animation: fadeUp 0.6s ease both; animation-delay: 0.35s; }
+.stagger-5 { animation: fadeUp 0.6s ease both; animation-delay: 0.45s; }
+.stagger-6 { animation: fadeUp 0.6s ease both; animation-delay: 0.55s; }
+.stagger-7 { animation: fadeUp 0.6s ease both; animation-delay: 0.65s; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-8px); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes pulseSoft {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
+}
+
+.animate-float    { animation: float 3s ease-in-out infinite; }
+.animate-spin-custom { animation: spin 1s linear infinite; }
+.animate-pulse-soft  { animation: pulseSoft 2s ease-in-out infinite; }
+
+/* UV bar animation */
+.uv-bar-fill {
+  transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Toast */
+.toast-enter {
+  animation: fadeUp 0.3s ease both;
+}
+.toast-exit {
+  animation: fadeUp 0.3s ease reverse both;
+}
